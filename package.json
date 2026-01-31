@@ -4,9 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/set-version.js && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "release:patch": "npm version patch -m \"chore(release): %s\" && git push && git push --tags",
+    "release:minor": "npm version minor -m \"chore(release): %s\" && git push && git push --tags",
+    "release:major": "npm version major -m \"chore(release): %s\" && git push && git push --tags",
+    "deploy:vps": "npm run release:patch && echo \"Replace with your VPS deploy command: ssh user@vps 'cd /path && git pull origin main && npm ci && npm run build && pm2 restart app'\""
   },
   "dependencies": {
     "next": "16.1.6",
