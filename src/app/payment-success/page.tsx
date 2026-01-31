@@ -13,6 +13,12 @@ export default function PaymentSuccess() {
           Thank you for your payment of{" "}
           <span className="font-bold">${amount}</span>.
         </p>
+        <button
+          className="mt-4 px-4 py-2 bg-blue-600 rounded text-white cursor-pointer"
+          onClick={() => (window.location.href = "/")}
+        >
+          Return to Home
+        </button>
       </div>
     </main>
   );
